@@ -1,1 +1,1 @@
-Welcome to the note wiki!
+程序人生
