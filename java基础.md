@@ -183,3 +183,35 @@ java语言规范将派生于`Error`类或`RuntimeException`类的所有异常称
 Main-class: com.demo.MainAppClass
 ```
 
+# 并发
+
+## 中断线程
+
+当线程的run方法执行方法体中最后一条语句后，并经由执行return语句返回时，或者出现了在方法中没有捕获的异常时，线程将终止。
+
+**没有可以强制线程终止的方法。**然而，`interrupt`方法可以用来请求终止线程。
+
+当对一个线程调用interrupt方法时，线程的中断状态将被置位。这是每个线程都具有的boolean标志。每个线程都应该不时地检查这个标志，以判断线程是否被中断。
+
+要想弄清中断状态是否被置位，首先调用静态的`Thread.currentThread`方法获得当前线程，然后调用`isInterrupted`方法：
+
+```java
+while(!Thread.currentThread().isInterrupted()) {
+	// do more work
+}
+```
+
+但是，如果线程被阻塞，就无法检测中断状态。这是产生`InterruptedException`异常的地方。当在一个被阻塞的线程（调用sleep或wait）上调用interrupt方法时，阻塞调用将会被`InterruptedException`中断。
+
+没有语言方面的需求要求一个被中断的线程应该终止。中断一个线程不过是引起它的注意。被中断的线程可以决定如何响应中断。
+
+## 线程状态
+
+线程有以下六种状态：
+
+- New 新创建
+- Runnable 可运行
+- Blocked 被阻塞
+- Waiting 等待
+- Timed waiting 计时等待
+- Terminated 被终止
